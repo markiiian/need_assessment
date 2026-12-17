@@ -1,9 +1,8 @@
-# Оцінка потреб і соцпослуги (прототип)
+# Оцінка потреб: розгортання в Cloudflare
 
-Сайт на Cloudflare Workers, спільний список кейсів у D1. Входу немає, тому вносити можна лише вигадані дані.
+1. `npm install`
+2. `npx wrangler kv namespace create CASES` і вставте отриманий id у `wrangler.jsonc` замість ВСТАВТЕ_ID_KV.
+3. `npx wrangler deploy`
 
-- `public/index.html` — сайт
-- `src/worker.js` — збереження кейсів (10 останніх)
-- `wrangler.jsonc` — налаштування Cloudflare
-
-Локальний запуск: `npm install`, `npm run dev`. Розгортання: `npm run deploy`.
+Кейси зберігаються в KV. Якщо сайт закрито Cloudflare Access, кейси розділяються за e-mail користувача, інакше вони спільні для всіх.
+Це прототип лише для вигаданих даних.

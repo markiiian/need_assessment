@@ -1,9 +1,7 @@
 {
   "name": "otsinka-potreb",
-  "main": "src/worker.js",
-  "compatibility_date": "2026-11-01",
-  "workers_dev": true,
-  "assets": { "directory": "./public" },
-  // без database_id: wrangler створює базу під час першого розгортання
-  "d1_databases": [{ "binding": "DB", "database_name": "otsinka-potreb" }]
+  "main": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [{ "binding": "CASES", "id": "ВСТАВТЕ_ID_KV" }]
 }
